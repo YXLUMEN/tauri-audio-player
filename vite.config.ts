@@ -23,14 +23,19 @@ export default defineConfig({
         },
     },
     build: {
-        minify: 'terser',
-        terserOptions: {
-            compress: {
-                drop_console: true,
-                drop_debugger: true,
-                ecma: 2025
-            }
+        minify: 'oxc',
+        rolldownOptions: {
+            output: {
+                minify: {
+                    compress: {
+                        dropConsole: true,
+                    }
+                }
+            },
         },
+        modulePreload: {polyfill: false},
+        reportCompressedSize: false,
+        sourcemap: false,
     },
     define: {},
     plugins: [
