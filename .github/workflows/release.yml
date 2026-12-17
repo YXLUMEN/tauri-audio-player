@@ -36,9 +36,9 @@ jobs:
           cache: npm
 
       - name: Setup Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          toolchain: '1.99.1'
+        run: |
+          rustup show
+          rustc --version
 
       - name: Cache Cargo (src-tauri)
         uses: Swatinem/rust-cache@v2
